@@ -1,4 +1,7 @@
+"use client";
+
 import { equipe, professora } from "@/lib/content";
+import { Reveal } from "./Motion";
 
 export default function Footer() {
   return (
@@ -9,7 +12,7 @@ export default function Footer() {
         <span style={{ background: "var(--green-bright)" }} />
         <span style={{ background: "var(--blue)" }} />
       </div>
-      <div className="container footer-inner">
+      <Reveal className="container footer-inner">
         <div className="footer-col">
           <span className="display footer-title">Campus aceso só onde precisa</span>
           <p className="footer-meta">
@@ -28,7 +31,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

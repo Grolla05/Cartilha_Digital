@@ -10,7 +10,6 @@ export const navLinks = [
   { href: "#sua-parte", label: "Faça sua parte" },
   { href: "#reportar", label: "Reportar" },
   { href: "#plano", label: "O plano" },
-  { href: "#fontes", label: "Fontes" },
 ];
 
 // Âncora da seção do formulário de reporte (components/sections/Formulario.tsx).
@@ -227,67 +226,6 @@ export const indicadores: { valor: string; texto: string; cor: Cor }[] = [
   { valor: "100%", texto: "reportes da comunidade tratados", cor: "blue" },
   { valor: "100%", texto: "lâmpadas com mercúrio descartadas certo", cor: "red" },
   { valor: "SENSAÇÃO", texto: "de segurança à noite, medida em questionário", cor: "cream" },
-];
-
-export const fontes: { autor: string; titulo: string; resto: string; url?: string }[] = [
-  {
-    autor: "BRASIL. Conselho Nacional do Meio Ambiente.",
-    titulo: "Resolução CONAMA nº 001, de 23 de janeiro de 1986",
-    resto: ". Dispõe sobre critérios básicos e diretrizes gerais para a avaliação de impacto ambiental. Brasília, 1986.",
-  },
-  {
-    autor: "BRASIL.",
-    titulo: "Lei nº 12.305, de 2 de agosto de 2010",
-    resto: ". Institui a Política Nacional de Resíduos Sólidos. Brasília, 2010.",
-  },
-  {
-    autor: "CENÁRIO ENERGIA.",
-    titulo: "ANEEL homologa reajustes para seis distribuidoras; CPFL Paulista e Energisa MS têm maiores altas",
-    resto: ". 22 abr. 2026.",
-    url: "https://cenarioenergia.com.br/2026/04/22/aneel-homologa-reajustes-para-seis-distribuidoras-cpfl-paulista-e-energisa-ms-tem-maiores-altas/",
-  },
-  {
-    autor: "CENÁRIO ENERGIA.",
-    titulo:
-      "Brasil reduz intensidade de carbono na geração elétrica com inclusão de novas renováveis na base de cálculo oficial",
-    resto: ". 13 jun. 2025.",
-    url: "https://cenarioenergia.com.br/2025/06/13/brasil-reduz-intensidade-de-carbono-na-geracao-eletrica-com-inclusao-de-novas-renovaveis-na-base-de-calculo-oficial/",
-  },
-  {
-    autor: "CPFL PAULISTA.",
-    titulo: "Fatura de energia elétrica, modalidade Verde A4",
-    resto: ", referência maio de 2026.",
-    url: "https://tecnologias1.cppse.embrapa.br/gecampe-file/bdf/NFServicos/cpfl_MAIO_4000597084_-_042172254.pdf",
-  },
-  {
-    autor: "FREITAS, F. G.; SALVAGNINI, G. L.; NOGUEIRA, G. O.; CHAMBÓ, H. S.",
-    titulo: "Entrega 01 — Proposta de Intervenção Sustentável",
-    resto:
-      ": desperdício de energia elétrica na iluminação dos espaços abertos de uso comum do Campus I. Campinas, out. 2026.",
-  },
-  {
-    autor: "GADANHOTO, B. P.",
-    titulo: "Aulas 01 a 07",
-    resto:
-      ": Conceitos de Desenvolvimento Sustentável; Licenciamento Ambiental; Recursos Hídricos; Solo e Resíduos Sólidos; Atmosfera; ESG e ODS; Matriz e Eficiência Energética. Disciplina Desenvolvimento Sustentável na Engenharia. Campinas: PUC-Campinas, 2026. Material didático.",
-  },
-  {
-    autor: "GROLLA, F. et al.",
-    titulo: "Project Solar Points",
-    resto: ". Repositório GitHub.",
-    url: "https://github.com/Grolla05/Project_SolarPoints",
-  },
-  {
-    autor: "O SETOR ELÉTRICO.",
-    titulo: "Geração de energia elétrica tem a menor emissão de CO₂ dos últimos onze anos",
-    resto: ". 2024.",
-    url: "https://www.osetoreletrico.com.br/?p=159478",
-  },
-  {
-    autor: "ORGANIZAÇÃO DAS NAÇÕES UNIDAS.",
-    titulo: "Objetivos de Desenvolvimento Sustentável 7, 9, 11, 12 e 13",
-    resto: ". Agenda 2030, 2015.",
-  },
 ];
 
 export const equipe = [

@@ -7,7 +7,6 @@ import Aulas from "@/components/sections/Aulas";
 import SuaParte from "@/components/sections/SuaParte";
 import Formulario from "@/components/sections/Formulario";
 import Plano from "@/components/sections/Plano";
-import Fontes from "@/components/sections/Fontes";
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
         <SuaParte />
         <Formulario />
         <Plano />
-        <Fontes />
       </main>
       <Footer />
     </>

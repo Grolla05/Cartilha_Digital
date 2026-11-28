@@ -1,5 +1,9 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { aulas, ods } from "@/lib/content";
 import SectionTitle from "../SectionTitle";
+import { Reveal, StaggerGroup, StaggerItem, SPRING_GENTLE, VIEWPORT } from "../Motion";
 
 export default function Aulas() {
   return (
@@ -7,14 +11,16 @@ export default function Aulas() {
       <SectionTitle n={3} cor="green" id="aulas-t">
         Da sala de aula para o campus
       </SectionTitle>
-      <p className="lead">
-        Esse problema não saiu do nada: ele usa ideias de <strong>todas as aulas</strong> de Desenvolvimento
-        Sustentável na Engenharia.
-      </p>
+      <Reveal>
+        <p className="lead">
+          Esse problema não saiu do nada: ele usa ideias de <strong>todas as aulas</strong> de Desenvolvimento
+          Sustentável na Engenharia.
+        </p>
+      </Reveal>
 
-      <ol className="aulas">
+      <StaggerGroup as="ol" className="aulas">
         {aulas.map((a) => (
-          <li key={a.n} className="block aula c-cream">
+          <StaggerItem key={a.n} as="li" interactive className="block aula c-cream">
             <span className={`block aula-num c-${a.cor}`} aria-hidden="true">
               {a.n}
             </span>
@@ -22,32 +28,50 @@ export default function Aulas() {
               <h3>{a.titulo}</h3>
               <p>{a.texto}</p>
             </div>
-          </li>
+          </StaggerItem>
         ))}
-      </ol>
+      </StaggerGroup>
 
       <div className="stack-lg">
-        <h3 className="display subtitle tilt">Os ODS que esse tema toca</h3>
-        <p className="lead" style={{ fontSize: 18 }}>
-          Os <strong>Objetivos de Desenvolvimento Sustentável</strong> são metas da ONU para 2030. Cinco deles têm tudo
-          a ver com a luz do campus:
-        </p>
-        <ul className="grid-5" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+        <motion.h3
+          className="display subtitle tilt"
+          initial={{ opacity: 0, x: -16, rotate: -2 }}
+          whileInView={{ opacity: 1, x: 0, rotate: -2 }}
+          viewport={VIEWPORT}
+          transition={SPRING_GENTLE}
+        >
+          Os ODS que esse tema toca
+        </motion.h3>
+        <Reveal>
+          <p className="lead" style={{ fontSize: 18 }}>
+            Os <strong>Objetivos de Desenvolvimento Sustentável</strong> são metas da ONU para 2030. Cinco deles têm tudo
+            a ver com a luz do campus:
+          </p>
+        </Reveal>
+        <StaggerGroup as="ul" className="grid-5" style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {ods.map((o) => (
-            <li key={o.n} className="ods" style={{ background: o.bg, color: o.fg, boxShadow: `-6px 6px 0 ${o.sombra}` }}>
+            <StaggerItem
+              key={o.n}
+              as="li"
+              interactive
+              className="ods"
+              style={{ background: o.bg, color: o.fg, boxShadow: `-6px 6px 0 ${o.sombra}` }}
+            >
               <span className="ods-num">
                 <span className="sr-only">ODS </span>
                 {o.n}
               </span>
               <span className="display ods-title">{o.titulo}</span>
               <span className="ods-text">{o.texto}</span>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
-        <p className="note">
-          Escolhemos esses cinco porque eles cobrem a história inteira: a energia, o espaço onde as pessoas circulam, o
-          consumo e o descarte, o clima e a tecnologia que ajuda a resolver.
-        </p>
+        </StaggerGroup>
+        <Reveal>
+          <p className="note">
+            Escolhemos esses cinco porque eles cobrem a história inteira: a energia, o espaço onde as pessoas circulam, o
+            consumo e o descarte, o clima e a tecnologia que ajuda a resolver.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

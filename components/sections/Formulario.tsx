@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { vinculos, tiposOcorrencia, LIMITES } from "@/lib/reporte";
+import { Reveal, SPRING_BOUNCY, SPRING_GENTLE, SPRING_SNAPPY, VIEWPORT } from "../Motion";
 
 type Status = "idle" | "enviando" | "ok" | "erro";
 
@@ -34,19 +36,35 @@ export default function Formulario() {
   return (
     <section id="reportar" className="container section" aria-labelledby="form-t">
       <div className="section-title">
-        <span className="section-num block block-sm c-yellow" aria-hidden="true">
+        <motion.span
+          className="section-num block block-sm c-yellow"
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.65, y: 14 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={SPRING_BOUNCY}
+        >
           !
-        </span>
-        <h2 id="form-t" className="display block tilt c-red">
+        </motion.span>
+        <motion.h2
+          id="form-t"
+          className="display block tilt c-red"
+          initial={{ opacity: 0, x: -18, y: 12, rotate: -2 }}
+          whileInView={{ opacity: 1, x: 0, y: 0, rotate: -2 }}
+          viewport={VIEWPORT}
+          transition={{ ...SPRING_GENTLE, delay: 0.06 }}
+        >
           Reporte um poste
-        </h2>
+        </motion.h2>
       </div>
-      <p className="lead">
-        Viu poste aceso de dia, ponto escuro ou lâmpada queimada? Conte <strong>onde e quando</strong>. O reporte chega
-        direto para a equipe e vira ação da manutenção. Leva menos de um minuto.
-      </p>
+      <Reveal>
+        <p className="lead">
+          Viu poste aceso de dia, ponto escuro ou lâmpada queimada? Conte <strong>onde e quando</strong>. O reporte chega
+          direto para a equipe e vira ação da manutenção. Leva menos de um minuto.
+        </p>
+      </Reveal>
 
-      <div className="form-wrap">
+      <Reveal className="form-wrap">
         <form className="block block-lg form c-cream" onSubmit={enviar} noValidate={false}>
           {/* honeypot anti-spam: invisível para pessoas */}
           <div className="hp" aria-hidden="true">
@@ -62,10 +80,15 @@ export default function Formulario() {
             </legend>
             <div className="chips">
               {tiposOcorrencia.map((t, i) => (
-                <label key={t} className="chip">
+                <motion.label
+                  key={t}
+                  className="chip"
+                  whileHover={{ y: -2, transition: SPRING_SNAPPY }}
+                  whileTap={{ scale: 0.96, transition: SPRING_SNAPPY }}
+                >
                   <input type="radio" name="tipo" value={t} required defaultChecked={i === 0} />
                   <span>{t}</span>
-                </label>
+                </motion.label>
               ))}
             </div>
           </fieldset>
@@ -99,10 +122,15 @@ export default function Formulario() {
             </legend>
             <div className="chips">
               {vinculos.map((v, i) => (
-                <label key={v} className="chip">
+                <motion.label
+                  key={v}
+                  className="chip"
+                  whileHover={{ y: -2, transition: SPRING_SNAPPY }}
+                  whileTap={{ scale: 0.96, transition: SPRING_SNAPPY }}
+                >
                   <input type="radio" name="vinculo" value={v} required defaultChecked={i === 0} />
                   <span>{v}</span>
-                </label>
+                </motion.label>
               ))}
             </div>
           </fieldset>
@@ -144,20 +172,48 @@ export default function Formulario() {
           </div>
 
           <div className="form-actions">
-            <button type="submit" className="btn btn-primary" disabled={status === "enviando"}>
+            <motion.button
+              type="submit"
+              className="btn btn-primary"
+              disabled={status === "enviando"}
+              whileHover={{ y: -2, scale: 1.02, transition: SPRING_SNAPPY }}
+              whileTap={{ scale: 0.97, transition: SPRING_SNAPPY }}
+            >
               {status === "enviando" ? "Enviando…" : "Enviar reporte"}
-            </button>
+            </motion.button>
             <p className="form-hint">Campos com * são obrigatórios. Pode enviar sem se identificar.</p>
           </div>
 
           <div aria-live="polite" role="status">
-            {status === "ok" && (
-              <p className="form-msg form-ok">Reporte enviado. Obrigado por cuidar da luz do campus!</p>
-            )}
-            {status === "erro" && <p className="form-msg form-err">{erro}</p>}
+            <AnimatePresence mode="wait">
+              {status === "ok" && (
+                <motion.p
+                  key="ok"
+                  className="form-msg form-ok"
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={SPRING_BOUNCY}
+                >
+                  Reporte enviado. Obrigado por cuidar da luz do campus!
+                </motion.p>
+              )}
+              {status === "erro" && (
+                <motion.p
+                  key="err"
+                  className="form-msg form-err"
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={SPRING_BOUNCY}
+                >
+                  {erro}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </div>
         </form>
-      </div>
+      </Reveal>
     </section>
   );
 }
