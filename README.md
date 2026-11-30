@@ -1,104 +1,71 @@
-# 💡 Campus Aceso · Cartilha Digital
+<div align="center">
 
-[![Deploy no GitHub Pages](https://github.com/Grolla05/Cartilha_Digital/actions/workflows/deploy.yml/badge.svg)](https://github.com/Grolla05/Cartilha_Digital/actions/workflows/deploy.yml)
-[![Acessar o site](https://img.shields.io/badge/site-GitHub%20Pages-2ea44f)](https://grolla05.github.io/Cartilha_Digital/)
+<img src="app/icon.svg" alt="Logo do Campus Aceso" width="120">
 
-> **Em resumo:** versão web da cartilha **“Esse poste precisa estar aceso agora?”**, criada para a Entrega 02 de Desenvolvimento Sustentável na Engenharia (PUC-Campinas, 2026). O site é exportado como conteúdo estático e publicado no **GitHub Pages**.
+# Campus Aceso · Cartilha Digital
 
----
+**Esse poste precisa estar aceso agora? A campanha contra o desperdício de luz no Campus I da PUC-Campinas, em formato de site.**
 
-## 1. Sobre o projeto
+[![CI & Deploy](https://github.com/Grolla05/Cartilha_Digital/actions/workflows/deploy.yml/badge.svg)](https://github.com/Grolla05/Cartilha_Digital/actions/workflows/deploy.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![TypeScript](https://img.shields.io/badge/linguagem-TypeScript-blue)
+[![Web3Forms](https://img.shields.io/badge/formul%C3%A1rio-Web3Forms-orange)](https://web3forms.com)
+[![GoatCounter](https://img.shields.io/badge/m%C3%A9tricas-GoatCounter-lightgrey)](https://www.goatcounter.com)
+[![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-2ea44f)](https://grolla05.github.io/Cartilha_Digital/)
 
-A cartilha apresenta o impacto da iluminação do campus, reúne dados e orientações e incentiva a comunidade a observar pontos que precisam de manutenção.
+[**🌐 Acessar o site**](https://grolla05.github.io/Cartilha_Digital/) · [**📖 Documentação**](docs/README.md) · [**💡 Reportar um poste**](https://grolla05.github.io/Cartilha_Digital/#reportar)
 
-| Informação | Detalhe |
-|---|---|
-| Aplicação | Site estático, responsivo |
-| Framework | Next.js, React e TypeScript |
-| Animações | Framer Motion |
-| Hospedagem | GitHub Pages |
-| Repositório | [Grolla05/Cartilha_Digital](https://github.com/Grolla05/Cartilha_Digital) |
+</div>
 
 ---
 
-## 2. Executar localmente
+## 👋 Bem-vindo
 
-Requer Node.js 22 ou superior.
+O **Campus Aceso** é a versão web da cartilha **“Esse poste precisa estar aceso agora?”**: mostra quanto custa deixar a iluminação externa acesa sem necessidade, liga o tema às aulas e aos ODS e dá a alunos, professores e funcionários um formulário para avisar onde há poste aceso de dia, ponto escuro ou lâmpada queimada. Feito para a Entrega 02 da disciplina *Desenvolvimento Sustentável na Engenharia* (PUC-Campinas, 2026).
 
-```bash
-npm install
-npm run dev
-```
+## 📸 Telas
 
-Abra `http://localhost:3000` para visualizar o site durante o desenvolvimento.
+| Abertura | O problema |
+| :---: | :---: |
+| ![Abertura da cartilha](docs/prints/01_inicio.png) | ![Seção O problema](docs/prints/02_problema.png) |
+| **Quanto isso pesa** | **Aulas e ODS** |
+| ![Números do cenário-exemplo](docs/prints/03_numeros.png) | ![Aulas e ODS](docs/prints/04_aulas_ods.png) |
+| **Faça a sua parte** | **Reporte um poste** |
+| ![Dicas por perfil e mito ou verdade](docs/prints/05_sua_parte.png) | ![Formulário de reporte](docs/prints/06_formulario.png) |
+| **O plano em 3 passos** | **No celular** |
+| ![Plano e indicadores](docs/prints/07_plano.png) | <img src="docs/prints/08_celular.png" alt="Abertura no celular" width="260"> |
 
-| Comando | Uso |
-|---|---|
-| `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm test` | Executa os testes automatizados |
-| `npx tsc --noEmit` | Verifica os tipos TypeScript |
-| `npm run build` | Gera o build de produção local |
+> Todos os prints estão em [docs/prints/](docs/prints/).
 
----
+## ✨ Destaques
 
-## 3. Publicação no GitHub Pages
+- Página única e responsiva, com visual de cartaz e animações que respeitam “reduzir movimento”
+- Números do cenário-exemplo: **−72%** de consumo, cerca de **R$ 6.100 por mês** e retorno em **6 meses**
+- Dicas por perfil (aluno, professor, funcionário) e cartões de **mito ou verdade**
+- **Formulário de reporte** que chega por e-mail via **Web3Forms**, com validação e proteção anti-robô
+- **Métricas com GoatCounter**, sem cookies: visitas, cliques em “Enviar reporte” e tempo na página
+- Testado e publicado automaticamente no **GitHub Pages** a cada push
 
-O workflow em `.github/workflows/deploy.yml` valida o código e publica o site quando há push para `main`. Também pode ser iniciado manualmente pela aba **Actions** do GitHub.
+## 🚀 Começar
 
-Para que o Pages use o workflow, configure o repositório em **Settings → Pages → Build and deployment → GitHub Actions**.
+**Acessar:** abra <https://grolla05.github.io/Cartilha_Digital/> no computador ou no celular.
 
-O build de publicação usa exportação estática e configura o caminho `/Cartilha_Digital`, correspondente ao nome do repositório. O artefato é gerado em `out/` e enviado ao GitHub Pages pelo workflow.
+**Rodar localmente:** com Node.js 22 ou superior, rode `npm install` e depois `npm run dev`, e abra `http://localhost:3000`. Para o formulário e as métricas funcionarem, copie [.env.example](.env.example) para `.env.local`. O passo a passo está em [docs/05-build-e-publicacao.md](docs/05-build-e-publicacao.md).
 
-### Formulário e contagem de acessos
+## 📚 Documentação
 
-O GitHub Pages hospeda arquivos estáticos e não executa rotas de API do Next.js. Por isso, na versão publicada o formulário envia o reporte direto do navegador para a [Web3Forms](https://web3forms.com), que repassa por e-mail (`lib/envio.ts`). A Access Key da Web3Forms é pública por design: ela só entrega mensagens para o e-mail cadastrado nela.
+Toda a parte técnica está em [**docs/**](docs/README.md), escrita para qualquer leitor: [visão geral](docs/01-visao-geral.md), [arquitetura](docs/02-arquitetura.md), [formulário e Web3Forms](docs/03-formulario-e-envio.md), [métricas com GoatCounter](docs/04-metricas-goatcounter.md), [build e publicação](docs/05-build-e-publicacao.md), [testes](docs/06-testes.md) e [como editar o conteúdo](docs/07-editar-conteudo.md).
 
-Configure em **Settings → Secrets and variables → Actions → Variables**:
+## 👥 Equipe
 
-| Variável | Uso |
-|---|---|
-| `WEB3FORMS_KEY` | Access Key da Web3Forms (envio do formulário) |
-| `GOATCOUNTER_CODE` | Código do site no GoatCounter (contagem de acessos) |
+| [<img src="https://github.com/Grolla05.png" width="80"><br>**Felipe Grolla Freitas**](https://github.com/Grolla05) | [<img src="https://github.com/gisalvagnini.png" width="80"><br>**Giovanna Lima Salvagnini**](https://github.com/gisalvagnini) | [<img src="https://github.com/Nogzzin.png" width="80"><br>**Guilherme Oliveira Nogueira**](https://github.com/Nogzzin) |
+| :---: | :---: | :---: |
+| [<img src="https://github.com/0chambo.png" width="80"><br>**Henrique Spadaccia Chambó**](https://github.com/0chambo) | **Luis Gustavo Salvetti Pedroso** | **Maria Angélica Martins Abreu** |
 
-Sem `WEB3FORMS_KEY`, o formulário usa a rota `app/api/reportar/route.ts` (Resend), que só funciona em execução local ou numa hospedagem com servidor. Não coloque chaves secretas, como a `RESEND_API_KEY`, no código ou no site estático.
+Orientação: Profª Ma. Biana Pelissari Gadanhoto.
 
----
+<div align="center">
 
-## 4. Onde alterar o conteúdo
+Feito para a disciplina de Desenvolvimento Sustentável na Engenharia · Engenharia de Controle e Automação · PUC-Campinas
 
-| Conteúdo | Arquivo |
-|---|---|
-| Textos, números, aulas, ODS, mitos, fontes e equipe | `lib/content.ts` |
-| Cores, fontes e estilos | `app/globals.css` |
-| Seções da página | `components/sections/` |
-| Cabeçalho e rodapé | `components/Header.tsx`, `components/Footer.tsx` |
-| Metadados e configuração da página | `app/layout.tsx`, `next.config.ts` |
-
-Os números exibidos vêm do cenário-exemplo da Entrega 01. Quando as medições reais do campus estiverem disponíveis, atualize os valores em `lib/content.ts`.
-
----
-
-## 5. Estrutura do projeto
-
-```text
-app/                    página, estilos globais e rota de API local
-components/             componentes compartilhados e seções
-lib/                    conteúdo, validação e template de e-mail
-public/                 arquivos estáticos, como o QR Code
-tests/                  testes automatizados
-.github/workflows/      validação e publicação no GitHub Pages
-```
-
----
-
-## 6. Formulário em ambiente com servidor
-
-Para executar e testar a rota de reporte localmente, copie `.env.example` para `.env.local` e configure:
-
-| Variável | Descrição |
-|---|---|
-| `RESEND_API_KEY` | Chave de API da conta Resend |
-| `CONTACT_TO_EMAIL` | Endereço que recebe os reportes |
-| `CONTACT_FROM` | Opcional; remetente com domínio verificado |
-
-A rota envia o conteúdo por meio da [Resend](https://resend.com). Sem domínio verificado, o serviço limita o envio ao endereço proprietário da conta. Essas configurações não habilitam o formulário no GitHub Pages.
+</div>
