@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Montserrat } from "next/font/google";
 import { MotionProvider } from "@/components/Motion";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={`${anton.variable} ${montserrat.variable}`}>
       <body>
         <MotionProvider>{children}</MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

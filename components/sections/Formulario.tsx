@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { vinculos, tiposOcorrencia, LIMITES } from "@/lib/reporte";
+import { trackEvent } from "@/lib/analytics";
 import { Reveal, SPRING_BOUNCY, SPRING_GENTLE, SPRING_SNAPPY, VIEWPORT } from "../Motion";
 
 type Status = "idle" | "enviando" | "ok" | "erro";
@@ -13,6 +14,7 @@ export default function Formulario() {
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    trackEvent("clique/enviar-reporte", "Clique: Enviar reporte");
     const form = e.currentTarget;
     const dados = Object.fromEntries(new FormData(form).entries());
     setStatus("enviando");
