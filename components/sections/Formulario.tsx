@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { vinculos, tiposOcorrencia, LIMITES } from "@/lib/reporte";
 import { trackEvent } from "@/lib/analytics";
+import { enviarReporte } from "@/lib/envio";
 import { Reveal, SPRING_BOUNCY, SPRING_GENTLE, SPRING_SNAPPY, VIEWPORT } from "../Motion";
 
 type Status = "idle" | "enviando" | "ok" | "erro";
@@ -19,19 +20,13 @@ export default function Formulario() {
     const dados = Object.fromEntries(new FormData(form).entries());
     setStatus("enviando");
     setErro("");
-    try {
-      const res = await fetch("/api/reportar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dados),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.erro || "Não foi possível enviar.");
+    const r = await enviarReporte(dados);
+    if (r.ok) {
       setStatus("ok");
       form.reset();
-    } catch (err) {
+    } else {
       setStatus("erro");
-      setErro(err instanceof Error ? err.message : "Não foi possível enviar.");
+      setErro(r.erro);
     }
   }
 

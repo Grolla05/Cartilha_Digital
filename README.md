@@ -49,9 +49,18 @@ Para que o Pages use o workflow, configure o repositório em **Settings → Page
 
 O build de publicação usa exportação estática e configura o caminho `/Cartilha_Digital`, correspondente ao nome do repositório. O artefato é gerado em `out/` e enviado ao GitHub Pages pelo workflow.
 
-### Limite do formulário
+### Formulário e contagem de acessos
 
-O GitHub Pages hospeda arquivos estáticos e não executa rotas de API do Next.js. Por isso, o envio por e-mail do formulário de reporte não está disponível na versão publicada no Pages. A rota `app/api/reportar/route.ts` e as variáveis de ambiente servem apenas para execução em um ambiente com suporte a servidor; não coloque chaves secretas no código ou no site estático.
+O GitHub Pages hospeda arquivos estáticos e não executa rotas de API do Next.js. Por isso, na versão publicada o formulário envia o reporte direto do navegador para a [Web3Forms](https://web3forms.com), que repassa por e-mail (`lib/envio.ts`). A Access Key da Web3Forms é pública por design: ela só entrega mensagens para o e-mail cadastrado nela.
+
+Configure em **Settings → Secrets and variables → Actions → Variables**:
+
+| Variável | Uso |
+|---|---|
+| `WEB3FORMS_KEY` | Access Key da Web3Forms (envio do formulário) |
+| `GOATCOUNTER_CODE` | Código do site no GoatCounter (contagem de acessos) |
+
+Sem `WEB3FORMS_KEY`, o formulário usa a rota `app/api/reportar/route.ts` (Resend), que só funciona em execução local ou numa hospedagem com servidor. Não coloque chaves secretas, como a `RESEND_API_KEY`, no código ou no site estático.
 
 ---
 

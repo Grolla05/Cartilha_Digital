@@ -12,10 +12,28 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const SITE_URL = "https://grolla05.github.io/Cartilha_Digital/";
+const TITULO = "Campus Aceso · Cartilha Digital";
+const DESCRICAO =
+  "Esse poste precisa estar aceso agora? Cartilha digital sobre desperdício de energia na iluminação externa do Campus I da PUC-Campinas.";
+
 export const metadata: Metadata = {
-  title: "Campus Aceso · Cartilha Digital",
-  description:
-    "Esse poste precisa estar aceso agora? Cartilha digital sobre desperdício de energia na iluminação externa do Campus I da PUC-Campinas.",
+  title: TITULO,
+  description: DESCRICAO,
+  // Prévia ao compartilhar o link (WhatsApp, Instagram, LinkedIn, X).
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: SITE_URL,
+    siteName: "Campus Aceso",
+    title: "Esse poste precisa estar aceso agora?",
+    description: DESCRICAO,
+  },
+  twitter: {
+    card: "summary",
+    title: "Esse poste precisa estar aceso agora?",
+    description: DESCRICAO,
+  },
 };
 
 export const viewport: Viewport = {

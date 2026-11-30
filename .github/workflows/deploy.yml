@@ -67,6 +67,7 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
         run: |
           rm -rf app/api tests/api-reportar.test.ts
           npm run build

@@ -45,9 +45,10 @@ export default function Header() {
           ))}
         </nav>
 
-        <MotionLink className="btn btn-primary header-cta" href={FORM_URL}>
-          Reportar poste
-        </MotionLink>
+        <div className="header-actions">
+          <MotionLink className="btn btn-primary header-cta" href={FORM_URL} onClick={close}>
+            Reportar<span className="cta-extra">&nbsp;poste</span>
+          </MotionLink>
 
         <motion.button
           type="button"
@@ -60,6 +61,7 @@ export default function Header() {
         >
           <Menu open={open} />
         </motion.button>
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -88,9 +90,6 @@ export default function Header() {
                 {l.label}
               </motion.a>
             ))}
-            <MotionLink className="btn btn-primary" href={FORM_URL} onClick={close}>
-              Reportar poste
-            </MotionLink>
           </motion.nav>
         )}
       </AnimatePresence>

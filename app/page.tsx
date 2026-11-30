@@ -11,7 +11,7 @@ import Plano from "@/components/sections/Plano";
 export default function Home() {
   return (
     <>
-      <a href="#conteudo" className="sr-only">
+      <a href="#conteudo" className="sr-only skip-link">
         Pular para o conteúdo
       </a>
       <Header />
