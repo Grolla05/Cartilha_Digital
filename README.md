@@ -60,7 +60,7 @@ Toda a parte técnica está em [**docs/**](docs/README.md), escrita para qualque
 
 | [<img src="https://github.com/Grolla05.png" width="80"><br>**Felipe Grolla Freitas**](https://github.com/Grolla05) | [<img src="https://github.com/gisalvagnini.png" width="80"><br>**Giovanna Lima Salvagnini**](https://github.com/gisalvagnini) | [<img src="https://github.com/Nogzzin.png" width="80"><br>**Guilherme Oliveira Nogueira**](https://github.com/Nogzzin) |
 | :---: | :---: | :---: |
-| [<img src="https://github.com/0chambo.png" width="80"><br>**Henrique Spadaccia Chambó**](https://github.com/0chambo) | **Luis Gustavo Salvetti Pedroso** | **Maria Angélica Martins Abreu** |
+| [<img src="https://github.com/0chambo.png" width="80"><br>**Henrique Spadaccia Chambó**](https://github.com/0chambo) |
 
 Orientação: Profª Ma. Biana Pelissari Gadanhoto.
 
