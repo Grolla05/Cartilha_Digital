@@ -4,7 +4,7 @@
 
 # Campus Aceso · Cartilha Digital
 
-**Esse poste precisa estar aceso agora? A campanha contra o desperdício de luz no Campus I da PUC-Campinas, em formato de site.**
+**Esse poste precisa estar aceso agora? A campanha contra o desperdício de luz, em formato de site.**
 
 [![CI & Deploy](https://github.com/Grolla05/Cartilha_Digital/actions/workflows/deploy.yml/badge.svg)](https://github.com/Grolla05/Cartilha_Digital/actions/workflows/deploy.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
